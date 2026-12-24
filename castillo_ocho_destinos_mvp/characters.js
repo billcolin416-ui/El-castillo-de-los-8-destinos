@@ -109,7 +109,7 @@ window.CHARACTERS = [
   {
     "id": "alquimista",
     "points": 0,
-    "name": "El Alquimista",
+    "name": "El alquimista",
     "title": "Custodio de los Secretos de la Materia",
     "personality": "Excéntrico, curioso e imaginativo.",
     "image": "images/Alquimista.jpg",
