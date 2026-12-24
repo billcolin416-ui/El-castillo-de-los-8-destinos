@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Castillo de los Ocho Destinos</title>
+<style>
+:root{--bg:#17131d;--panel:#241d2c;--panel2:#30263a;--gold:#d8b56d;--text:#f4eee4;--muted:#c0b4c6;--line:#51445b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#35263e 0,#17131d 58%);color:var(--text);font-family:Georgia,serif;min-height:100vh}
+header{text-align:center;padding:30px 18px 18px}h1{color:var(--gold);font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px}header p{color:var(--muted);margin:0}
+main{width:min(980px,calc(100% - 28px));margin:22px auto 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--text);display:block;min-height:130px;transition:.15s}
+.card{padding:0;overflow:hidden;min-height:0}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card-image{width:100%;aspect-ratio:4/5;display:block;object-fit:cover;background:linear-gradient(145deg,#45364e,#211a29);border-bottom:1px solid var(--line)}
+.card-copy{padding:15px 18px 18px}
+.character-portrait{display:block;width:100%;max-height:430px;aspect-ratio:4/5;object-fit:contain;object-position:center;background:linear-gradient(145deg,#45364e,#211a29);border:1px solid var(--line);border-radius:12px;margin:18px auto 22px}
+.character-portrait-placeholder{width:100%;max-width:320px;aspect-ratio:4/5;margin:18px auto 22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#45364e,#211a29)}
+.card h2{color:var(--gold);font-size:1.25rem;margin:0 0 8px}
+.card p{color:var(--muted);margin:0;line-height:1.4;font-size:.95rem}
+.panel{background:rgba(36,29,44,.94);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);max-width:760px;margin:0 auto}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.13em;font-size:.75rem}
+h2{color:var(--gold)}.quote{border-left:3px solid var(--gold);padding:10px 16px;color:#e5d4b0;font-style:italic;margin:22px 0}
+ul{padding-left:22px;line-height:1.7;color:var(--muted)}.field{margin:18px 0}.field strong{color:var(--gold);display:block;margin-bottom:5px}.field p{margin:0;line-height:1.55;color:var(--muted)}
+.clues{display:grid;gap:12px;margin:20px 0;padding:16px;background:#1b1721;border:1px solid var(--line);border-radius:12px}
+.selection-clues{margin:14px 0 0;padding:12px;gap:10px}
+.selection-clues .kicker{font-size:.68rem}
+.selection-clues .clue strong{font-size:.9rem}
+.selection-clues .clue p{font-size:.88rem}
+.clue{padding-left:12px;border-left:2px solid var(--gold)}
+.clue strong{display:block;color:var(--gold);margin-bottom:5px}
+.clue p{margin:0;line-height:1.55;color:var(--muted)}
+.back{display:inline-block;margin-bottom:16px;color:var(--gold);text-decoration:none}.hidden{display:none}
+.attributes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:12px}
+.attr{background:#1b1721;border:1px solid var(--line);padding:9px 11px;border-radius:8px;color:var(--muted);font-family:Arial,sans-serif;font-size:.88rem}
+.attr b{float:right;color:var(--gold)}
+footer{text-align:center;color:#8f8297;font:12px Arial,sans-serif;padding:24px}
+
+.points-panel{
+  margin:24px 0 8px;padding:18px;border:1px solid rgba(216,181,109,.38);
+  border-radius:14px;background:linear-gradient(145deg,#292130,#1b1721);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap
+}
+.points-info{display:flex;flex-direction:column;gap:5px}
+.points-info strong{color:var(--gold);font-size:1rem}
+.points-info span{color:var(--muted);font: .82rem Arial,sans-serif}
+.points-count{font:700 clamp(1.8rem,5vw,2.4rem) Georgia,serif;color:var(--text);min-width:2ch;text-align:center}
+.points-actions{display:flex;align-items:center;gap:10px}
+.point-btn{
+  border:1px solid var(--gold);border-radius:10px;min-width:48px;height:46px;
+  padding:0 16px;background:#3a2c3e;color:var(--gold);font-size:1.35rem;
+  font-weight:bold;cursor:pointer;transition:.15s
+}
+.point-btn.plus{background:var(--gold);color:#211a25}
+.point-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.point-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.point-btn:disabled{opacity:.35;cursor:not-allowed}
+.points-note{width:100%;margin:0;color:#9d91a5;font: .75rem Arial,sans-serif;line-height:1.45}
+@media(max-width:520px){
+  .points-panel{align-items:flex-start}
+  .points-actions{width:100%;justify-content:space-between}
+  .point-btn{flex:1}
+}
+
+</style>
+</head>
+<body>
+<header><h1>El Castillo de los Ocho Destinos</h1><p>Registro de personajes · Acceso de administración</p></header>
+<main>
+<section id="admin">
+  <div class="grid" id="accessGrid"></div>
+</section>
+<section id="character" class="hidden"></section>
+</main>
+<footer>Una noche. Ocho destinos. Un secreto en cada regalo.</footer>
+<script src="characters.js"></script>
+<script>
+const labels={social:"Social",intellectual:"Intelectual",manual:"Manual",nature:"Naturaleza",creative:"Creativo",science:"Ciencia",court:"Corte",explorer:"Explorador"};
+const params=new URLSearchParams(location.search);
+const id=params.get("personaje");
+const admin=document.getElementById("admin"), view=document.getElementById("character");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+if(!id){
+  document.getElementById("accessGrid").innerHTML=CHARACTERS.map(c=>`
+    <a class="card" href="?personaje=${encodeURIComponent(c.id)}">
+      ${c.image ? `<img class="card-image" src="${esc(c.image)}" alt="Retrato de ${esc(c.name)}" loading="lazy">` : `<div class="card-image" role="img" aria-label="Retrato pendiente de ${esc(c.name)}"></div>`}
+      <div class="card-copy">
+        <h2>${esc(c.name)}</h2><p>${esc(c.title)}</p>
+        ${c.accessClues ? `
+        <section class="clues selection-clues" aria-label="Pistas para elegir personaje">
+          <div class="kicker">Indicios del personaje</div>
+          ${c.accessClues.thought ? `<div class="clue"><strong>Un pensamiento recurrente</strong><p>${esc(c.accessClues.thought)}</p></div>` : ""}
+          ${c.accessClues.object ? `<div class="clue"><strong>Un objeto especial</strong><p>${esc(c.accessClues.object)}</p></div>` : ""}
+          ${c.accessClues.social ? `<div class="clue"><strong>Una anécdota</strong><p>${esc(c.accessClues.social)}</p></div>` : ""}
+        </section>` : ""}
+      </div>
+    </a>`).join("");
+}else{
+  const c=CHARACTERS.find(x=>x.id===id);
+  if(!c){view.innerHTML='<div class="panel"><h2>Personaje no encontrado</h2><p>Comprueba el enlace QR.</p></div>';}
+  else{
+    admin.classList.add("hidden");view.classList.remove("hidden");
+    view.innerHTML=`
+      <article class="panel">
+        <div class="kicker">Carta de personaje · Acceso individual</div>
+        ${c.image ? `<img class="character-portrait" src="${esc(c.image)}" alt="Retrato de ${esc(c.name)}">` : `<div class="character-portrait-placeholder" role="img" aria-label="Retrato pendiente de ${esc(c.name)}"></div>`}
+        <h1>${esc(c.name)}</h1><h2>${esc(c.title)}</h2>
+        <section class="points-panel" aria-label="Puntuación del personaje">
+          <div class="points-info">
+            <strong>Puntos del personaje</strong>
+            <span>Registra los puntos conseguidos</span>
+          </div>
+          <div class="points-count" id="pointsValue" aria-live="polite">0</div>
+          <div class="points-actions">
+            <button class="point-btn" id="removePoint" type="button" aria-label="Quitar un punto" title="Quitar un punto">−</button>
+            <button class="point-btn plus" id="addPoint" type="button" aria-label="Añadir un punto" title="Añadir un punto">+</button>
+          </div>
+          <p class="points-note">Los cambios se guardan automáticamente en este navegador.</p>
+        </section>
+        <div class="field"><strong>Personalidad</strong><p>${esc(c.personality)}</p></div>
+        <div class="field"><strong>Ocupación</strong><p>${esc(c.occupation)}</p></div>
+        <div class="field"><strong>Aspecto</strong><p>${esc(c.appearance)}</p></div>
+        <div class="field"><strong>Costumbres y hábitos</strong><ul>${c.habits.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="field"><strong>Relaciones</strong><p>${esc(c.relationships)}</p></div>
+        <div class="quote">“${esc(c.phrase)}”</div>
+        <div class="field"><strong>Atributos secretos · Solo para el jugador</strong>
+          <div class="attributes">${Object.entries(c.attributes).map(([k,v])=>`<div class="attr">${labels[k]} <b>${v?"SÍ":"NO"}</b></div>`).join("")}</div>
+        </div>
+      </article>`;
+
+    // Puntuación local por personaje: persiste al recargar en este navegador.
+    const storageKey = "castillo-ocho-destinos-puntos-v1";
+    let allPoints = {};
+    try {
+      allPoints = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+    } catch (error) {
+      allPoints = {};
+    }
+
+    let points = Number.isFinite(Number(allPoints[c.id]))
+      ? Math.max(0, Math.floor(Number(allPoints[c.id])))
+      : Number(c.points || 0);
+
+    const pointsValue = document.getElementById("pointsValue");
+    const removeButton = document.getElementById("removePoint");
+    const addButton = document.getElementById("addPoint");
+
+    function renderPoints() {
+      pointsValue.textContent = points;
+      removeButton.disabled = points <= 0;
+    }
+
+    function savePoints() {
+      allPoints[c.id] = points;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(allPoints));
+      } catch (error) {
+        console.warn("No se pudieron guardar los puntos en este navegador.", error);
+      }
+      renderPoints();
+    }
+
+    addButton.addEventListener("click", () => {
+      points += 1;
+      savePoints();
+    });
+
+    removeButton.addEventListener("click", () => {
+      if (points > 0) {
+        points -= 1;
+        savePoints();
+      }
+    });
+
+    renderPoints();
+  }
+}
+</script>
+</body></html>
